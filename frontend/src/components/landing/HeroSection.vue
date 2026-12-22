@@ -9,6 +9,7 @@ defineEmits<{
 }>()
 
 const { locale } = useI18n()
+const previewAddress = `${window.location.host}/admin/chat`
 
 /** 按当前语言解析截图路径；加载失败时回退到根目录英文默认图 */
 const heroImg = computed(() => `/landing/${locale.value}/db-genius-ai-sql-query.jpg`)
@@ -49,7 +50,7 @@ function fallbackImg(e: Event) {
         <figure class="browser-frame">
           <div class="browser-bar" aria-hidden="true">
             <span class="dot red" /><span class="dot yellow" /><span class="dot green" />
-            <span class="browser-url">db-genius.pjhao.xyz/admin/chat</span>
+            <span class="browser-url">{{ previewAddress }}</span>
           </div>
           <img
             :src="heroImg"
